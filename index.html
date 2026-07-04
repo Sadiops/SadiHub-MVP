@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SadiHub MVP | SadiGroup</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">S</div>
+      <div><strong>SadiHub</strong><span>AI Operations</span></div>
+    </div>
+    <button class="nav active" data-view="dashboard">CEO Dashboard</button>
+    <button class="nav" data-view="projects">Project Intake</button>
+    <button class="nav" data-view="vendors">Vendor Management</button>
+    <button class="nav" data-view="recruitment">Recruitment</button>
+    <button class="nav" data-view="ai">AI Assistant Prompts</button>
+  </aside>
+
+  <main class="main">
+    <header>
+      <div>
+        <h1 id="pageTitle">CEO Dashboard</h1>
+        <p>Building the Human Intelligence Behind AI.</p>
+      </div>
+      <button id="exportBtn">Export Data</button>
+    </header>
+
+    <section id="dashboard" class="view active">
+      <div class="cards">
+        <div class="card"><span>Active Projects</span><strong id="activeProjects">0</strong></div>
+        <div class="card"><span>High Risk</span><strong id="highRisk">0</strong></div>
+        <div class="card"><span>Vendors</span><strong id="vendorCount">0</strong></div>
+        <div class="card"><span>Candidates</span><strong id="candidateCount">0</strong></div>
+      </div>
+      <div class="panel"><h2>CEO Daily Briefing</h2><div id="briefing"></div></div>
+    </section>
+
+    <section id="projects" class="view">
+      <div class="panel">
+        <h2>Add Project</h2>
+        <form id="projectForm" class="gridform">
+          <input name="client" placeholder="Client name" required />
+          <input name="type" placeholder="Project type: transcription, RLHF, recording..." required />
+          <input name="language" placeholder="Language / locale" />
+          <input name="volume" placeholder="Volume" />
+          <input name="deadline" type="date" />
+          <select name="risk"><option>Low</option><option>Medium</option><option>High</option></select>
+          <textarea name="requirements" placeholder="Requirements"></textarea>
+          <button>Add Project</button>
+        </form>
+      </div>
+      <div class="panel"><h2>Projects</h2><table id="projectTable"></table></div>
+    </section>
+
+    <section id="vendors" class="view">
+      <div class="panel">
+        <h2>Add Vendor</h2>
+        <form id="vendorForm" class="gridform">
+          <input name="name" placeholder="Vendor / company name" required />
+          <input name="country" placeholder="Country" />
+          <input name="languages" placeholder="Languages" />
+          <input name="skills" placeholder="Skills" />
+          <input name="contact" placeholder="WhatsApp / email" />
+          <select name="rating"><option>New</option><option>A</option><option>B</option><option>C</option></select>
+          <button>Add Vendor</button>
+        </form>
+      </div>
+      <div class="panel"><h2>Vendor Database</h2><table id="vendorTable"></table></div>
+    </section>
+
+    <section id="recruitment" class="view">
+      <div class="panel">
+        <h2>Add Candidate</h2>
+        <form id="candidateForm" class="gridform">
+          <input name="name" placeholder="Candidate name" required />
+          <input name="role" placeholder="Role" />
+          <input name="linkedin" placeholder="LinkedIn URL" />
+          <input name="email" placeholder="Email" />
+          <select name="stage"><option>Applied</option><option>Screening</option><option>Assessment</option><option>Interview</option><option>Trial</option><option>Rejected</option><option>Selected</option></select>
+          <input name="score" placeholder="Score /100" />
+          <button>Add Candidate</button>
+        </form>
+      </div>
+      <div class="panel"><h2>Recruitment Pipeline</h2><table id="candidateTable"></table></div>
+    </section>
+
+    <section id="ai" class="view">
+      <div class="panel">
+        <h2>AI Assistant Prompt Generator</h2>
+        <select id="promptType">
+          <option value="project">SadiOps: Project Plan</option>
+          <option value="vendor">SadiVendor: Vendor Screening</option>
+          <option value="recruit">SadiRecruit: Candidate Assessment</option>
+          <option value="ceo">SadiCEO: Daily Briefing</option>
+        </select>
+        <textarea id="promptInput" placeholder="Paste project, vendor, candidate, or company context here"></textarea>
+        <button id="generatePrompt">Generate Prompt</button>
+        <textarea id="promptOutput" readonly></textarea>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
